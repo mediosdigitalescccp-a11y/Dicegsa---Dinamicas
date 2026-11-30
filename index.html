@@ -259,9 +259,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     .map(([a, b, c, col]) => `<div class="tile" style="--c:${col || 'var(--cyan)'}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
 
   // Comparativo
-  const mxI = Math.max(...M.map((m) => m.T.inter));
   document.getElementById('cmp').innerHTML = '<thead><tr><th>Dinámica</th><th>Inicio</th><th>Alcance</th><th>Impresiones</th><th>Frecuencia</th><th>Interacciones</th><th>% interacción</th><th>Comentarios</th><th>CPM</th></tr></thead><tbody>'
-    + M.map((m) => `<tr style="--c:${COL[m.marca]}"><td><span class="mk">${m.marca}</span></td><td>${F.fecha(m.T.desde)}</td><td class="num">${F.int(m.alcance)}</td><td class="num">${F.int(m.T.imp)}</td><td class="num">${F.d2(m.frecuencia)}</td><td class="num"><span class="cell-bar"><i style="width:${m.T.inter / mxI * 70}px"></i>${F.int(m.T.inter)}</span></td><td class="num">${F.pct1(m.T.tasa)}</td><td class="num">${F.int(m.T.com)}</td><td class="num">${F.usd(m.cpm)}</td></tr>`).join('') + '</tbody>';
+    + M.map((m) => `<tr style="--c:${COL[m.marca]}"><td><span class="mk">${m.marca}</span></td><td>${F.fecha(m.T.desde)}</td><td class="num">${F.int(m.alcance)}</td><td class="num">${F.int(m.T.imp)}</td><td class="num">${F.d2(m.frecuencia)}</td><td class="num">${F.int(m.T.inter)}</td><td class="num">${F.pct1(m.T.tasa)}</td><td class="num">${F.int(m.T.com)}</td><td class="num">${F.usd(m.cpm)}</td></tr>`).join('') + '</tbody>';
   const byCom = [...M].sort((a, b) => b.T.com - a.T.com)[0], byCpm = [...M].sort((a, b) => a.cpm - b.cpm)[0];
   const ig = (m) => sum(m.creativos.filter((c) => c.red === 'IG'), 'impresiones') / m.T.imp;
   const igTop = [...M].sort((a, b) => ig(b) - ig(a))[0];
