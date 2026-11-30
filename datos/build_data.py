@@ -71,6 +71,13 @@ M = [
   gen=[('female', 13948), ('male', 5426), ('unknown', 79)],
   edad=[('18-24', 2400), ('25-34', 3264), ('35-44', 3206), ('45-54', 3108), ('55-64', 3942), ('65+', 3424)],
   reg=[('Managua Department', 7560), ('León Department', 1554), ('Masaya Department', 1292), ('Chinandega Department', 1223), ('Matagalpa Department', 1081), ('Estelí Department', 948)]),
+ dict(marca='La Santé', campana='FARMACO_LA_SANTE_ENG_NOV_2026', alcance=92, frecuencia=1.03, cpm=0.84,
+  diario="""2026-11-28 92 95 15 - 3 0.84""",
+  cre="""2026-11-28 IG 55 56
+2026-11-28 FB 37 39""",
+  gen=[('female', 75), ('male', 16), ('unknown', 1)],
+  edad=[('18-24', 8), ('25-34', 32), ('35-44', 20), ('45-54', 15), ('55-64', 10), ('65+', 7)],
+  reg=[('Managua Department', 45), ('Masaya Department', 10), ('León Department', 6), ('Matagalpa Department', 6), ('Carazo Department', 5), ('Granada Department', 5)]),
 ]
 out = []
 for m in M:
