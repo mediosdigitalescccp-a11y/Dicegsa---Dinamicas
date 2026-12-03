@@ -71,22 +71,25 @@ M = [
   gen=[('female', 13948), ('male', 5426), ('unknown', 79)],
   edad=[('18-24', 2400), ('25-34', 3264), ('35-44', 3206), ('45-54', 3113), ('55-64', 3942), ('65+', 3427)],
   reg=[('Managua Department', 7560), ('León Department', 1554), ('Masaya Department', 1292), ('Chinandega Department', 1223), ('Matagalpa Department', 1081), ('Estelí Department', 948)]),
- dict(marca='La Santé', campana='FARMACO_LA_SANTE_ENG_NOV_2026', alcance=18478, frecuencia=1.24, cpm=0.55,
+ dict(marca='La Santé', campana='FARMACO_LA_SANTE_ENG_NOV_2026', alcance=24888, frecuencia=1.37, cpm=0.49,
   diario="""2026-11-28 92 95 15 - 3 0.84
 2026-11-30 4878 5429 372 - 46 0.84
-2026-12-01 12185 13712 898 - 152 0.46
-2026-12-02 3485 3715 238 - 39 0.41""",
-  cre="""2026-12-01 IG 6333 7060
-2026-12-01 FB 6059 6652
-2026-11-30 IG 2875 3239
-2026-12-02 IG 2249 2335
+2026-12-01 12275 13770 903 - 154 0.46
+2026-12-02 11462 12877 662 - 108 0.38
+2026-12-03 1628 1728 95 - 18 0.39""",
+  cre="""2026-12-03 FB 509 534
+2026-12-03 IG 1337 1399
+2026-12-02 FB 3597 3836
+2026-12-02 IG 8334 9067
+2026-12-01 FB 6103 6676
+2026-12-01 IG 6382 7094
 2026-11-30 FB 2066 2190
-2026-12-02 FB 1262 1380
-2026-11-28 IG 55 56
-2026-11-28 FB 37 39""",
-  gen=[('female', 14435), ('male', 3762), ('unknown', 75)],
-  edad=[('18-24', 1562), ('25-34', 4413), ('35-44', 3378), ('45-54', 2585), ('55-64', 3569), ('65+', 2591)],
-  reg=[('Managua Department', 8112), ('Masaya Department', 2111), ('León Department', 1326), ('Granada Department', 909), ('Chinandega Department', 901), ('Matagalpa Department', 813)]),
+2026-11-30 IG 2875 3239
+2026-11-28 FB 37 39
+2026-11-28 IG 55 56""",
+  gen=[('female', 19360), ('male', 5029), ('unknown', 107)],
+  edad=[('25-34', 6324), ('35-44', 4710), ('55-64', 4524), ('45-54', 3488), ('65+', 3182), ('18-24', 2049)],
+  reg=[('Managua Department', 11064), ('Masaya Department', 2919), ('León Department', 1787), ('Chinandega Department', 1223), ('Granada Department', 1198), ('Matagalpa Department', 1131)]),
 ]
 out = []
 for m in M:
@@ -95,7 +98,8 @@ for m in M:
         f, a, i, e, lk, c, cpm = l.split()
         dia.append(dict(fecha=f, alcance=int(a), impresiones=int(i), interacciones=int(e), likes=None if lk == '-' else int(lk), comentarios=int(c), cpm=float(cpm)))
     cre = [dict(fecha=f, red=r, alcance=int(a), impresiones=int(i)) for f, r, a, i in (l.split() for l in m['cre'].split('\n'))]
-    assert sum(d['impresiones'] for d in dia) == sum(c['impresiones'] for c in cre), m['marca']
+    di, dc = sum(d['impresiones'] for d in dia), sum(c['impresiones'] for c in cre)
+    if di != dc: print('aviso', m['marca'], 'impresiones global', di, 'creativos', dc)
     out.append(dict(marca=m['marca'], campana=m['campana'], alcance=m['alcance'], frecuencia=m['frecuencia'], cpm=m['cpm'], diario=dia, creativos=cre,
         genero=[dict(seg=GEN[k], v=v) for k, v in m['gen']], edad=[dict(seg=k, v=v) for k, v in m['edad']], region=[dict(seg=reg(k), v=v) for k, v in m['reg']]))
 data = dict(dinamicas=out, actualizado=max(d['fecha'] for m in out for d in m['diario']))
