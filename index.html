@@ -256,7 +256,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
   const VID = { Lubriderm: true };
   const best = [...M].filter((m) => !VID[m.marca]).sort((a, b) => b.T.tasa - a.T.tasa)[0], topA = [...M].sort((a, b) => b.alcance - a.alcance)[0];
-  document.getElementById('tiles').innerHTML = [['Impresiones', F.int(imp), (NUM[M.length] || M.length) + ' dinámicas'], ['Interacciones', F.int(inter), F.pct1(inter / imp) + ' de interacción'], ['Comentarios', F.int(com), 'participación en las dinámicas'], ['Alcance mayor', F.int(topA.alcance), topA.marca, COL[topA.marca]]]
+  document.getElementById('tiles').innerHTML = [['Alcance mayor', F.int(topA.alcance), topA.marca, COL[topA.marca]], ['Impresiones', F.int(imp), (NUM[M.length] || M.length) + ' dinámicas'], ['Interacciones', F.int(inter), F.pct1(inter / imp) + ' de interacción'], ['Comentarios', F.int(com), 'participación en las dinámicas']]
     .map(([a, b, c, col]) => `<div class="tile" style="--c:${col || 'var(--cyan)'}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
 
   // Comparativo
